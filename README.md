@@ -144,3 +144,100 @@ Four checks returned PASS, two returned REVIEW, and one returned INFO.
 The REVIEW findings have not yet been independently validated or remediated.
 
 The next development phase will focus on verification, reporting, and improving the reliability of the security checks.
+
+
+---
+
+## Test Execution 02 - Findings Validation
+
+**Date:** 02 December 2026  
+**Environment:** Personal Windows 11 Pro laptop  
+**PowerShell Version:** 5.1  
+**Purpose:** Independently validate findings from
+the initial endpoint security audit.
+
+### Finding 01 - Secure Boot Disabled
+
+**Original Audit Result:** REVIEW
+
+**Verification Command:**
+```powershell
+Confirm-SecureBootUEFI
+```
+
+**Actual Result:**
+```text
+False
+```
+
+**Validation Outcome:** CONFIRMED
+
+**Security Impact:**
+Secure Boot is disabled, reducing protection
+against certain boot-level threats.
+
+**Recommended Remediation:**
+Review UEFI firmware settings and assess
+enabling Secure Boot after verifying boot
+compatibility and recovery arrangements.
+
+**Remediation Status:** Pending
+
+### Finding 02 - BitLocker Not Enabled
+
+**Original Audit Result:** REVIEW
+
+**Verification Command:**
+```powershell
+Get-BitLockerVolume -MountPoint C: |
+Select-Object MountPoint, VolumeStatus,
+ProtectionStatus, EncryptionPercentage
+```
+
+**Actual Result:**
+```text
+MountPoint: C:
+VolumeStatus: FullyDecrypted
+ProtectionStatus: Off
+EncryptionPercentage: 0
+```
+
+**Validation Outcome:** CONFIRMED
+
+**Security Impact:**
+The operating system drive is not encrypted,
+increasing exposure to offline data access
+if the device or drive is stolen.
+
+**Recommended Remediation:**
+Assess enabling BitLocker after backing up
+important data and establishing secure
+recovery-key storage.
+
+**Remediation Status:** Pending
+
+### Validation Summary
+
+- Findings investigated: 2
+- Confirmed findings: 2
+- False positives identified: 0
+- Remediation actions performed: 0
+
+### Lessons Learned
+
+The initial PowerShell audit successfully
+identified two security configuration issues.
+
+Independent verification confirmed both
+findings before any remediation activity.
+
+This demonstrates the importance of validating
+automated security results before making
+configuration changes.
+
+### Next Development Phase
+
+- Improve audit result classifications
+- Add remediation recommendations
+- Implement CSV and JSON reporting
+- Retest against known configurations
